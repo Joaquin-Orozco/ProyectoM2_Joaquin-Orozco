@@ -4,7 +4,7 @@
   "description": "MiniBlog API REST - Backend con Node.js, Express y PostgreSQL",
   "main": "src/app.js",
   "scripts": {
-    "start": "node src/app.js",
+    "start": "node src/server.js",
     "dev": "nodemon src/app.js",
     "test": "jest --detectOpenHandles",
     "test:watch": "jest --watch",
