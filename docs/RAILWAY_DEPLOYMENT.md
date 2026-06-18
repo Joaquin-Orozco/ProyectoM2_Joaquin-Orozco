@@ -152,7 +152,6 @@ En el dashboard → pestaña "Metrics"
 railway redeploy
 ```
 
-## 🗂️ Estructura de URLs
 
 Después de desplegar en Railway:
 
@@ -163,6 +162,17 @@ Health:       https://your-app.up.railway.app/health
 Authors:      https://your-app.up.railway.app/api/authors
 Posts:        https://your-app.up.railway.app/api/posts
 Comments:     https://your-app.up.railway.app/api/comments
+## Public URLs after deploy
+
+```
+Public URL:   https://proyectom2joaquin-orozco-production.up.railway.app
+API Base:     https://proyectom2joaquin-orozco-production.up.railway.app/api
+Health:       https://proyectom2joaquin-orozco-production.up.railway.app/health
+Authors:      https://proyectom2joaquin-orozco-production.up.railway.app/api/authors
+Posts:        https://proyectom2joaquin-orozco-production.up.railway.app/api/posts
+Comments:     https://proyectom2joaquin-orozco-production.up.railway.app/api/comments
+Docs:         https://proyectom2joaquin-orozco-production.up.railway.app/api/docs
+```
 Docs:         https://your-app.up.railway.app/api/docs
 ```
 

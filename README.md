@@ -55,34 +55,26 @@ psql --version      # psql (PostgreSQL) 13 o superior
 
 ## 🛠️ Instalación Local
 
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/tu-usuario/miniblog-api.git
-cd miniblog-api
-```
-
-### 2. Instalar dependencias
+1. Abre la carpeta del proyecto `Proyecto M2` en tu editor.
+2. Instala dependencias:
 
 ```bash
 npm install
 ```
 
-### 3. Configurar variables de entorno
-
-Copia el archivo `.env.example` a `.env` y configura tus credenciales:
+3. Crea el archivo de entorno copiando el ejemplo:
 
 ```bash
-cp .env.example .env
+copy .env.example .env
 ```
 
-Edita `.env` con tus valores:
+4. Ajusta los valores de `.env` con tu configuración local de PostgreSQL.
 
 ```env
 # Database Configuration
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/miniblog
 
-# Or individual database credentials
+# Optional: Individual database credentials
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=miniblog
@@ -95,28 +87,16 @@ HOST=localhost
 NODE_ENV=development
 ```
 
-### 4. Crear base de datos en PostgreSQL
+5. Crea la base de datos y ejecuta el setup:
 
 ```bash
-# Conectarse a PostgreSQL
-psql -U postgres
-
-# Crear la base de datos
-CREATE DATABASE miniblog;
-
-# Salir
-\q
-```
-
-### 5. Ejecutar setup de base de datos
-
-```bash
+psql -U postgres -c "CREATE DATABASE miniblog;"
 npm run db:setup
 ```
 
 Este comando:
-- Crea las tablas (authors, posts, comments)
-- Crea índices para mejorar performance
+- Crea las tablas `authors`, `posts` y `comments`
+- Crea índices para mejorar el rendimiento
 - Inserta datos de ejemplo
 
 ## 📚 Configuración
@@ -183,6 +163,39 @@ curl http://localhost:3000/health
 # Ver documentación de endpoints
 curl http://localhost:3000/api/docs
 ```
+
+## 🐳 Usando Docker (recomendado para tests reproducibles)
+
+Antes de usar Docker, abre Docker Desktop y espera a que el daemon esté listo. Si Docker no está en ejecución, los comandos fallarán con `Docker Desktop is unable to start`.
+
+Si tienes Docker instalado, puedes levantar una base de datos PostgreSQL lista para desarrollo y pruebas.
+
+1. Levantar servicios (Postgres + Adminer):
+
+```bash
+npm run docker:up
+```
+
+2. Ejecutar el setup de la base de datos (crea tablas e inserta seed):
+
+```bash
+npm run docker:setup
+```
+
+3. Ejecutar tests contra la base de datos levantada:
+
+```bash
+npm run test:docker
+```
+
+4. Cuando termines, bajar los contenedores:
+
+```bash
+npm run docker:down
+```
+
+Adminer (UI) estará disponible en http://localhost:8080 (usuario: `postgres`, contraseña: `password`, base: `miniblog`).
+
 
 ## 🧪 Tests
 
@@ -426,9 +439,9 @@ npm run db:setup
 
 #### URLs útiles después del deploy
 
-- **API URL**: `https://tu-proyecto.up.railway.app`
-- **Health Check**: `https://tu-proyecto.up.railway.app/health`
-- **Docs**: `https://tu-proyecto.up.railway.app/api/docs`
+ - **API URL**: `https://proyectom2joaquin-orozco-production.up.railway.app`
+ - **Health Check**: `https://proyectom2joaquin-orozco-production.up.railway.app/health`
+ - **Docs**: `https://proyectom2joaquin-orozco-production.up.railway.app/api/docs`
 
 ## 📊 Flujo de datos
 
@@ -552,6 +565,6 @@ Si tienes preguntas o encuentras problemas, abre un issue en el repositorio.
 
 ---
 
-**Hecho con ❤️ por DevSpark**
+**Hecho con ❤️ por Joaquín**
 
-Última actualización: Enero 2024
+Última actualización: Junio 2026
